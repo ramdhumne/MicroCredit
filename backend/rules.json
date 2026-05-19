@@ -1,0 +1,65 @@
+{
+  "base_score": 900,
+  "min_score": 300,
+  "max_score": 900,
+
+  "hard_gates": {
+    "min_income": 15000,
+    "max_defaults": 1,
+    "min_credit_history_months": 6
+  },
+
+  "dti_penalties": [
+    { "threshold": 60, "penalty": 200, "label": "very high" },
+    { "threshold": 45, "penalty": 120, "label": "high" },
+    { "threshold": 30, "penalty": 60,  "label": "moderate" }
+  ],
+
+  "default_penalty": 80,
+
+  "history_penalties": [
+    { "min_months": 36, "penalty": 0,   "label": "excellent" },
+    { "min_months": 18, "penalty": 30,  "label": "good" },
+    { "min_months": 12, "penalty": 60,  "label": "fair" },
+    { "min_months": 6,  "penalty": 100, "label": "limited" }
+  ],
+
+  "income_penalties": [
+    { "min_income": 50000, "penalty": 0,   "label": "high" },
+    { "min_income": 30000, "penalty": 30,  "label": "mid" },
+    { "min_income": 20000, "penalty": 70,  "label": "low-mid" },
+    { "min_income": 15000, "penalty": 120, "label": "low" }
+  ],
+
+  "existing_loan_penalties": {
+    "0": 0,
+    "1": 40,
+    "2": 90,
+    "3+": 150
+  },
+
+  "extra_rules": {
+    "loan_stacking_max": 4,
+    "disposable_floor_reject": 5000,
+    "disposable_floor_penalty_below": 10000,
+    "disposable_floor_penalty": 60,
+    "emi_to_disposable_reject": 0.5,
+    "emi_to_disposable_penalty_above": 0.3,
+    "emi_to_disposable_penalty": 80,
+    "repeat_customer_bonus_per_loan": 30,
+    "repeat_customer_bonus_max": 100
+  },
+
+  "decision_bands": [
+    { "min_score": 750, "decision": "APPROVE",             "label": "Low risk",      "action": "Standard terms, full amount" },
+    { "min_score": 650, "decision": "APPROVE",             "label": "Acceptable risk","action": "Standard terms" },
+    { "min_score": 550, "decision": "CONDITIONAL_APPROVE", "label": "Moderate risk", "action": "Reduced limit / higher interest" },
+    { "min_score": 300, "decision": "REJECT",              "label": "High risk",     "action": "Decline application" }
+  ],
+
+  "emi": {
+    "max_emi_to_disposable_ratio": 0.5,
+    "default_interest_rate_annual": 14.0,
+    "default_tenure_months": 12
+  }
+}
